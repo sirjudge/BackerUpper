@@ -4,6 +4,7 @@ using Terminal.Gui.App;
 using Terminal.Gui.Views;
 using Terminal.Gui.Drivers;
 using Terminal.Gui.Configuration;
+using Microsoft.Extensions.Configuration;
 
 namespace Cli.Windows;
 
@@ -12,8 +13,8 @@ public class MainWindow : Window {
     public MainWindow(IApplication app) {
         ApplyTheme();
         Title = "BackerUpper";
-        Border!.LineStyle = DefaultStyles.GetDefaultBorderLineStyle();
-        Border!.Thickness = DefaultStyles.GetDefaultBorderThickness();
+        Border.LineStyle = DefaultStyles.GetDefaultBorderLineStyle();
+        Border.Thickness = DefaultStyles.GetDefaultBorderThickness();
         Add (new MainMenuView());
 
         KeyDown += (_, e) =>
@@ -48,6 +49,7 @@ public class MainWindow : Window {
         string [] options = ThemeManager.GetThemeNames ().Select (option => "_" + option).ToArray ();
 
         ThemeManager.Theme = "Dark";
-        ConfigurationManager.Apply();
+        //TODO: Also need to figure this one out
+        // ConfigurationManager.Apply();
     }
 }

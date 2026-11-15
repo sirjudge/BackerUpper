@@ -40,6 +40,9 @@ namespace Features.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("CopyOptionsId")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("DateAdded")
                         .HasColumnType("TEXT");
 
@@ -60,24 +63,22 @@ namespace Features.Migrations
 
                     b.HasKey("BackUpId");
 
+                    b.HasIndex("CopyOptionsId");
+
                     b.ToTable("Files");
                 });
 
             modelBuilder.Entity("Features.Files.CopyOptions", b =>
                 {
-                    b.Property<int>("CopyOptionsId")
+                    b.Property<Guid>("CopyOptionsId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("Action")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("CreateParentDirectory")
                         .HasColumnType("INTEGER");
-
-                    b.Property<string>("InputPath")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
 
                     b.Property<string>("OutputPath")
                         .IsRequired()
@@ -92,6 +93,18 @@ namespace Features.Migrations
                     b.HasKey("CopyOptionsId");
 
                     b.ToTable("CopyOptions");
+                });
+
+            modelBuilder.Entity("Features.Files.BackupFile", b =>
+                {
+                    b.HasOne("Features.Files.CopyOptions", null)
+                        .WithMany("BackupFilePaths")
+                        .HasForeignKey("CopyOptionsId");
+                });
+
+            modelBuilder.Entity("Features.Files.CopyOptions", b =>
+                {
+                    b.Navigation("BackupFilePaths");
                 });
 #pragma warning restore 612, 618
         }

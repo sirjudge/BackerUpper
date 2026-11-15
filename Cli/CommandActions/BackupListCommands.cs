@@ -11,7 +11,7 @@ public class ListBackupPaths: AsynchronousCommandLineAction
         Console.WriteLine("Invoked list of backups");
         var fileDb = new BackupFileDbHandler();
         foreach (var file in fileDb.GetBackupFiles())
-            Console.WriteLine($"{file.FilePath}: {file.FileName}");
+            Console.WriteLine($"{file.BackUpId} - {file.FilePath}: - {file.FileName}");
         return Task.FromResult(1);
     }
 }

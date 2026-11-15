@@ -16,8 +16,8 @@ public class FileContext : DbContext {
         const Environment.SpecialFolder folder = Environment.SpecialFolder.LocalApplicationData;
         var path = Environment.GetFolderPath(folder);
         DbPath = Path.Join(path, "backerUpper.db");
+        Console.WriteLine($"Path exists at {DbPath}");
     }
-
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
         => options.UseSqlite($"Data Source={DbPath}");
