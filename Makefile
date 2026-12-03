@@ -8,11 +8,14 @@ build:
 test:
 	dotnet test
 
-dbUpdate:
+db-update:
 	dotnet ef database update --project Features/
 
-listFiles:
+list-files:
 	dotnet run --project Cli/Cli.csproj path -- -l
 
-addFile:
+add-file:
+	dotnet run --project Cli/Cli.csproj path -- -a backer-upper.sln
+
+run-backup:
 	dotnet run --project Cli/Cli.csproj path -- -a backer-upper.sln

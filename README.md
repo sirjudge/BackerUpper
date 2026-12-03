@@ -26,3 +26,14 @@ An operation was scaffolded that may result in the loss of data. Please review t
 ```
 
 2) Create Database + schema
+
+## Using the CLI
+```shell
+dotnet run --project Cli/Cli.csproj path -- -a "backer-upper.sln"
+
+```
+Command Flags:
+  -l, --list                          List all currently saved backup paths
+  -a, --add <file or folder path>     Flag to add a new path
+  -r, --remove <file or folder path>  Path of what you'd like to remove from your list of backups
+  -?, -h, --help                      Show help and usage information

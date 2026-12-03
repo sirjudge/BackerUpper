@@ -8,7 +8,6 @@ public class BackupCommand : AsynchronousCommandLineAction
 {
     public override Task<int> InvokeAsync(ParseResult parseResult, CancellationToken cancellationToken = new CancellationToken())
     {
-
         var copyOptions = new CopyOptions(){
             CopyOptionsId  = Guid.NewGuid(),
             Overwrite  = true,

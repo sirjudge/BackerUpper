@@ -40,9 +40,6 @@ namespace Features.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid?>("CopyOptionsId")
-                        .HasColumnType("TEXT");
-
                     b.Property<DateTime>("DateAdded")
                         .HasColumnType("TEXT");
 
@@ -62,8 +59,6 @@ namespace Features.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("BackUpId");
-
-                    b.HasIndex("CopyOptionsId");
 
                     b.ToTable("Files");
                 });
@@ -93,18 +88,6 @@ namespace Features.Migrations
                     b.HasKey("CopyOptionsId");
 
                     b.ToTable("CopyOptions");
-                });
-
-            modelBuilder.Entity("Features.Files.BackupFile", b =>
-                {
-                    b.HasOne("Features.Files.CopyOptions", null)
-                        .WithMany("BackupFilePaths")
-                        .HasForeignKey("CopyOptionsId");
-                });
-
-            modelBuilder.Entity("Features.Files.CopyOptions", b =>
-                {
-                    b.Navigation("BackupFilePaths");
                 });
 #pragma warning restore 612, 618
         }
